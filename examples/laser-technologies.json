@@ -34,5 +34,6 @@
   "tax": 0.254,
   "hold": 3,
   "exitPE": 15,
+  "target": 0.25,
   "price": 51
 }
