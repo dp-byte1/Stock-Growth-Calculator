@@ -2,8 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('../src/model.js');
 global.window = {};
-require('../src/examples.js');
-const c = window.EXAMPLE;
+require('../src/blank.js');
+require('../src/companies.js');
+const c = window.COMPANIES[0];
 const near = (a, b, by) => assert.ok(Math.abs(a - b) <= by, `${a} is not within ${by} of ${b}`);
 
 test('price range comes from the money needed and the shares sold', () => {
@@ -37,4 +38,17 @@ test('bad inputs are explained', () => {
   assert.match(M.problem(window.BLANK), /Sales for Year 1/);
   assert.match(M.problem({ ...c, shares: 0 }), /Shares before/);
   assert.match(M.problem({ ...c, general: 0.6, costs: 0.5 }), /less than 100%/);
+});
+
+test('every built-in company is complete and adds up', () => {
+  const list = window.COMPANIES;
+  assert.equal(new Set(list.map((x) => x.name)).size, list.length);
+  for (const x of list) {
+    const y = M.last(x);
+    assert.equal(M.problem(x), null, x.name);
+    assert.ok(x.price > 0 && x.priceNote && x.source[1].startsWith('https://'), x.name);
+    assert.ok(x.years.every((v) => v.ebitda < v.sales && Number.isFinite(v.profit) && Number.isFinite(v.cash)), x.name);
+    const gap = Math.abs(M.profitOn(x, y.sales, y.ebitda / y.sales) / y.profit - 1);
+    assert.ok(gap < 0.02 || x.notes.some((n) => n.includes('outside the main business')), `${x.name} is off by ${gap}`);
+  }
 });
