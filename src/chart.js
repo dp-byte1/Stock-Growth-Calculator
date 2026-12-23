@@ -11,7 +11,7 @@
     const h = history(c), up = (x) => Math.ceil(x * 50 - 1e-9) / 50, down = (x) => Math.floor(x * 50 + 1e-9) / 50;
     const x0 = clamp(Math.floor(Math.min(-0.1, ...h.map((p) => p.g)) * 10) / 10, -0.5, -0.1);
     const x1 = clamp(Math.ceil(Math.max(0.4, ...h.map((p) => p.g)) * 10 - 1e-9) / 10, 0.4, 1);
-    const ms = h.map((p) => p.m), aim = M.marginNeeded(c, 0.15, price, 0.25);
+    const ms = h.map((p) => p.m), aim = M.marginNeeded(c, 0.15, price, c.target || 0.25);
     const y0 = clamp(down(Math.min(...ms) - 0.05), -0.3, 0.6);
     return { x0, x1, y0, y1: clamp(up(Math.max(...ms, aim) + 0.03), y0 + 0.08, 0.95) };
   }

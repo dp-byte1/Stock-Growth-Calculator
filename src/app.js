@@ -5,9 +5,12 @@
 
   const minus = (x, text) => (x < 0 ? '−' : '') + text;
   const pct = (x, d = 0) => minus(+(x * 100).toFixed(d), Math.abs(x * 100).toFixed(d) + '%');
-  const num = (x) => { const a = Math.abs(x); return a.toLocaleString('en-IN', { maximumFractionDigits: a < 100 ? 1 : 0 }); };
+  // Crore and lakh use Indian commas. Everything else uses the usual ones.
+  const place = () => (/crore|lakh/i.test(c.unit) ? 'en-IN' : 'en-US');
+  const num = (x) => { const a = Math.abs(x); return a.toLocaleString(place(), { maximumFractionDigits: a < 100 ? 1 : 0 }); };
   const money = (x) => minus(x, `${c.symbol}${num(x)}${c.unit ? ' ' + c.unit : ''}`);
-  const each = (x) => c.symbol + x.toLocaleString('en-IN', { maximumFractionDigits: x < 10 ? 2 : 0 });
+  const each = (x) => c.symbol + x.toLocaleString(place(), { maximumFractionDigits: 2 });
+  const about = (x) => each(x < 10 ? Math.round(x * 100) / 100 : Math.round(x));
   const copy = (o) => JSON.parse(JSON.stringify(o));
 
   // Start values for the dot and sliders.
@@ -15,15 +18,16 @@
     const y = M.last(c), r = c.uses > 0 && c.newShares > 0 ? M.priceRange(c) : null;
     const fair = Math.max(0.01, M.profitOn(c, y.sales, y.ebitda / y.sales) * c.exitPE / M.totalShares(c));
     const price = from?.price || c.price || (r ? r.mid : fair);
-    const round = (p) => (p >= 10 ? Math.round(p) : Math.round(p * 100) / 100);
-    s = { g: M.pastGrowth(c), m: y.ebitda / y.sales, target: 0.25, ...from, price: round(price) };
-    const step = s.price >= 10 ? 1 : 0.01, top = Math.max(s.price, r ? r.high : 0, fair) * 2.2, low = Math.min(s.price, r ? r.low : s.price) * 0.5;
+    const real = from?.price || c.price;
+    const round = (p) => (real ? Math.round(p * 100) / 100 : p >= 10 ? Math.round(p) : Math.round(p * 100) / 100);
+    s = { g: M.pastGrowth(c), m: y.ebitda / y.sales, target: c.target || 0.25, ...from, price: round(price) };
+    const step = s.price % 1 ? (s.price >= 100 ? 0.05 : 0.01) : s.price >= 10 ? 1 : 0.01, top = Math.max(s.price, r ? r.high : 0, fair) * 2.2, low = Math.min(s.price, r ? r.low : s.price) * 0.5;
     Object.assign($('price'), { min: Math.max(step, step === 1 ? Math.floor(low) : +low.toFixed(2)), max: Math.ceil(top), step });
     L = C.limits(c, r ? r.mid : s.price);
     s.g = C.clamp(s.g, L.x0, L.x1); s.m = C.clamp(s.m, L.y0, L.y1);
   }
 
-  function load(data, from) { c = copy(data); fill(); check(from); }
+  function load(data, from) { c = copy(data); fill(); check(from); window.Picker?.sync(c); }
 
   function check(from) {
     const bad = M.problem(c);
@@ -39,14 +43,14 @@
     const want = pct(s.target), back = each(1) + ' becomes ' + c.symbol + (v / s.price).toFixed(2), yrs = c.hold === 1 ? 'one year' : `${c.hold} years`;
     $('ret').textContent = r <= -1 ? 'All lost' : pct(r); $('retu').hidden = r <= -1;
     $('o-g').textContent = pct(s.g, 1); $('o-m').textContent = pct(s.m, 1);
-    $('o-s').textContent = money(M.salesIn(c, s.g)); $('o-n').textContent = money(M.profitAtExit(c, s.g, s.m)); $('o-v').textContent = each(v);
+    $('o-s').textContent = money(M.salesIn(c, s.g)); $('o-n').textContent = money(M.profitAtExit(c, s.g, s.m)); $('o-v').textContent = about(v);
     $('say').textContent = n === null ? `No growth rate earns ${want} at this margin.` : r >= s.target - 0.0005 ? `This clears your ${want}. ${back} in ${yrs}.`
       : `${back} in ${yrs}. To earn ${want} at this margin, sales must grow ${pct(n)} a year.`;
     const who = c.name || 'This company', past = M.pastGrowth(c);
-    $('h1').textContent = n === null || n > 1 ? `${who} cannot grow fast enough at this margin.` : n < 0 ? `${who} can shrink ${pct(-n)} a year and still pay.` : `${who} has to grow ${pct(n)} a year.`;
+    $('h1').textContent = n === null || n > 1 ? `${who} cannot grow fast enough at this margin.` : n < 0 ? `${who} can shrink ${pct(-n)} a year and still pay.` : `${who} has to grow ${pct(n)} a year for a ${want} return.`;
     $('h1b').textContent = past < 0 ? `It has been shrinking ${pct(-past, 1)}.` : `It has been growing ${pct(past, 1)}.`;
     const x = M.priceToProfit(c, s.price);
-    $('o-price').textContent = M.last(c).profit > 0 ? `${each(s.price)} is ${x.before.toFixed(1)} times profit, ${x.after.toFixed(1)} after new shares` : each(s.price);
+    $('o-price').textContent = M.last(c).profit > 0 ? `${each(s.price)} is ${x.before.toFixed(1)} times profit${c.newShares ? `, ${x.after.toFixed(1)} after new shares` : ''}` : each(s.price);
     $('o-exitPE').textContent = `${c.exitPE} times profit`; $('o-target').textContent = `${want} a year`;
     slide('price', s.price); slide('exitPE', c.exitPE); slide('target', s.target * 100);
     rows(); keep();
@@ -84,7 +88,7 @@
     else if (['name', 'symbol', 'unit'].includes(d.k)) c[d.k] = text;
     else { const v = parse(text); c[d.k] = 'pct' in d && v !== undefined ? v / 100 : v; delete c.price; }
     if (c.newShares === undefined) c.newShares = 0;
-    check(); if (M.problem(c)) keep();
+    check(); if (M.problem(c)) keep(); window.Picker?.sync(c);
   });
   $('form').addEventListener('submit', (e) => e.preventDefault());
 
@@ -93,7 +97,7 @@
     if (!o || typeof o !== 'object' || !Array.isArray(o.years) || o.years.length < 2 || o.years.length > 6) throw new Error('wrong shape');
     const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined), t = (v, k) => (typeof v === 'string' ? v.slice(0, k) : '');
     const out = { name: t(o.name, 60), symbol: t(o.symbol, 4), unit: t(o.unit, 12), years: o.years.map((y) => ({ label: t(y?.label, 10), sales: n(y?.sales), ebitda: n(y?.ebitda), profit: n(y?.profit), cash: n(y?.cash) })) };
-    for (const k of ['shares', 'newShares', 'uses', 'general', 'costs', 'below', 'tax', 'hold', 'exitPE', 'price']) out[k] = n(o[k]);
+    for (const k of ['shares', 'newShares', 'uses', 'general', 'costs', 'below', 'tax', 'hold', 'exitPE', 'price', 'target']) out[k] = n(o[k]);
     return out;
   }
   const cleanView = (v) => (v && ['g', 'm', 'price', 'target'].every((k) => Number.isFinite(v[k])) && v.price > 0 && v.target > 0 ? { g: v.g, m: v.m, price: v.price, target: v.target } : undefined);
@@ -103,7 +107,6 @@
   const say = (t) => { $('ok').textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { $('ok').textContent = ''; }, 6000); };
 
   $('blank').onclick = () => { load(window.BLANK); keep(); $('f-name').focus(); };
-  $('example').onclick = () => load(window.EXAMPLE);
   $('save').onclick = () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...c, price: s?.price }, null, 2)], { type: 'application/json' }));
     a.download = (c.name || 'company').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -135,7 +138,8 @@
   function start() {
     if (location.hash.length > 1) try { return load(...unpack(decodeURIComponent(location.hash.slice(1)))); } catch (e) { say('That link is incomplete, so this is the example.'); }
     try { const k = localStorage.getItem(KEY); if (k && !location.hash) return load(...unpack(k)); } catch (e) { /* start fresh */ }
-    load(window.EXAMPLE);
+    load(window.COMPANIES[0]);
   }
+  window.App = { load: (data) => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); load(data); } };
   addEventListener('hashchange', start); start();
 })();

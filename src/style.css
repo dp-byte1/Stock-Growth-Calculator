@@ -92,3 +92,20 @@ td:last-child { font-weight: 600; }
   .field.wide { grid-template-columns: 1fr 150px; } .years { gap: 6px; font-size: 14px; }
   .years input { padding: 0 6px !important; }
 }
+
+/* Find a company */
+.look { padding: 34px 0 0; }
+.look form { display: flex; gap: 14px; align-items: end; margin: 0; }
+.look label { display: block; font-size: 15px; color: #b5ada0; }
+.look form > div { flex: 1; }
+.look input:not([type=range]):not([type=file]) { background: none; border: 0; border-bottom: 2px solid #fefcf6; color: #fefcf6; text-align: left; font: 500 38px/1.1 var(--head); letter-spacing: -.02em; padding: 4px 0 8px; min-height: 56px; }
+.look input::placeholder { color: #8d8679; }
+.look input:focus-visible { outline: 0; border-color: #86a6ff; }
+.look .go { background: #1f4fd8; border-color: #1f4fd8; min-height: 50px; border-radius: 25px; padding: 0 24px; font-size: 16px; }
+.look #lst { color: #d9d2c4; margin-top: 12px; min-height: 1.6em; }
+.look .bar { margin-top: 10px; } .look .pill[aria-pressed=true] { background: #fefcf6; color: #000; border-color: #fefcf6; }
+.found { background: var(--panel); padding: 34px 0; }
+.found h2 { font-size: 30px; } .found h3 { font-size: 24px; }
+.found ul { margin: 10px 0 0; padding: 0; list-style: none; } .found li { padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .found b { font-weight: 600; }
+@media (max-width: 700px) { .look form { flex-wrap: wrap; } .look form > div { flex: 1 1 100%; } .look input:not([type=range]):not([type=file]) { font-size: 30px; } .look .go { flex: 1; } }
+@media (max-width: 700px) { #opts { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding: 2px 18px 10px; } #opts .pill { flex: none; } }
