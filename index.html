@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
+<section class="look dark"><div class="wrap">
+  <form id="look" autocomplete="off"><div><label for="q">Type a company name</label><input id="q" maxlength="60" placeholder="Try Infosys or Apple" enterkeyhint="search"></div><button class="pill go">Show the map</button></form>
+  <p id="lst" role="status"></p><div class="bar" id="opts" role="group" aria-label="Companies"></div>
+</div></section>
 <header class="top dark"><div class="wrap">
   <h1><b id="h1" style="font-weight:500">What do you have to believe?</b><span id="h1b"></span></h1>
   <div><p>A share price is a bet on the future. This map shows which futures pay, and which do not.</p><p id="note">These are estimates, not investment advice.</p></div>
@@ -33,10 +37,12 @@
   </div>
 </div></div></section>
 
-<section class="sec"><div class="wrap">
-  <h2>Put in your own company</h2>
+<section class="found" id="found" hidden><div class="wrap two"><div><h2>Where the numbers came from</h2><ul id="src"></ul></div><div><h3>Good to know</h3><ul id="chk"></ul></div></div></section>
+
+<section class="sec" id="own"><div class="wrap">
+  <h2>Change the numbers, or add your own company</h2>
   <p class="lead">Use the same unit for money and shares, such as crore for both or million for both. Everything stays in your browser.</p>
-  <div class="bar"><button class="pill" id="blank">Clear the form</button><button class="pill" id="example">Load the example</button><button class="pill" id="save">Save to a file</button><button class="pill" id="open">Open a file</button><button class="pill" id="link">Copy a link to this</button><span id="ok" role="status"></span><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div class="bar"><button class="pill" id="blank">Clear the form</button><button class="pill" id="save">Save to a file</button><button class="pill" id="open">Open a file</button><button class="pill" id="link">Copy a link to this</button><span id="ok" role="status"></span><input type="file" id="file" accept=".json,application/json" hidden></div>
   <form id="form" novalidate autocomplete="off">
     <fieldset><legend>The company</legend>
       <div class="field wide"><label for="f-name">Name</label><input class="txt" id="f-name" data-k="name" maxlength="60"></div>
@@ -71,12 +77,14 @@
 
 <footer class="foot"><div class="wrap">
   <div><h2>How the maths works</h2><p>Sales grow at one rate until you exit. Profit is sales times margin, less interest, depreciation and tax. The share is worth that profit times the exit multiple, divided by all shares after the issue.</p><p>If there is no price yet, the page divides the money the company needs by the new shares it is selling. That gives a low and a high price, and it starts in the middle.</p></div>
-  <div><h2>What it cannot tell you</h2><p>It is a first look, not a full valuation. It uses one growth rate and one margin, ignores dividends and later share issues, and does not know if the accounts are right.</p><p>The example uses public filing data for Laser Technologies Limited. The price is my estimate, because the filing leaves it blank. It is not investment advice.</p></div>
+  <div><h2>What it cannot tell you</h2><p>It is a first look, not a full valuation. It uses one growth rate and one margin, ignores dividends and later share issues, and does not know if the accounts are right.</p><p>The built-in figures come from each company’s own filings. Prices are from one day and get old, so move the price to today’s. For listed companies the exit multiple starts at today’s, but never above 25. It is not investment advice.</p></div>
 </div></footer>
 
 <script src="src/model.js"></script>
-<script src="src/examples.js"></script>
+<script src="src/blank.js"></script>
+<script src="src/companies.js"></script>
 <script src="src/chart.js"></script>
+<script src="src/picker.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>
