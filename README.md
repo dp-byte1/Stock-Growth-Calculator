@@ -1,10 +1,10 @@
-# IPO return map
+# Stock Growth Calculator
 
-What does an investor have to believe for an IPO price to make sense?
+Type a company name and see how much its sales must grow for the share price to be worth paying.
 
-This page turns that question into a map. Left to right is sales growth. Bottom to top is EBITDA margin. Drag the dot to the future you believe in, and it shows the yearly return you would earn. In the blue, you earn the return you want or more.
+The answer is drawn as a map. Left to right is sales growth. Bottom to top is EBITDA margin. Drag the dot to the future you believe in, and it shows the yearly return you would earn. In the blue, you earn the return you want or more.
 
-**[Open it in your browser](https://dp-byte1.github.io/ipo-return-map/)**. No login needed.
+**[Open it in your browser](https://dp-byte1.github.io/stock-growth-calculator/)**. No login needed.
 
 ![The map, with Laser Technologies as the example](docs/screenshot.png)
 

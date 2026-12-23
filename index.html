@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IPO return map</title>
-<meta name="description" content="See what sales growth and margin an investor has to believe for an IPO price to make sense.">
+<title>Stock Growth Calculator</title>
+<meta name="description" content="Type a company name and see how much growth its share price already expects.">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <section class="look dark"><div class="wrap">
+  <p class="brand">Stock Growth Calculator</p>
   <form id="look" autocomplete="off"><div><label for="q">Type a company name</label><input id="q" maxlength="60" placeholder="Try Infosys or Apple" enterkeyhint="search"></div><button class="pill go">Show the map</button></form>
   <p id="lst" role="status"></p><div class="bar" id="opts" role="group" aria-label="Companies"></div>
 </div></section>
 <header class="top dark"><div class="wrap">
   <h1><b id="h1" style="font-weight:500">What do you have to believe?</b><span id="h1b"></span></h1>
-  <div><p>A share price is a bet on the future. This map shows which futures pay, and which do not.</p><p id="note">These are estimates, not investment advice.</p></div>
+  <div><p>Every share price already expects some growth. This shows how much, so you can decide if you believe it.</p><p id="note">These are estimates, not investment advice.</p></div>
 </div></header>
 
 <main>
