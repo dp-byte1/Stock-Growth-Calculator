@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPO return map</title>
+<meta name="description" content="See what sales growth and margin an investor has to believe for an IPO price to make sense.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap">
+  <h1><b id="h1" style="font-weight:500">What do you have to believe?</b><span id="h1b"></span></h1>
+  <div><p>A share price is a bet on the future. This map shows which futures pay, and which do not.</p><p id="note">These are estimates, not investment advice.</p></div>
+</div></header>
+
+<main>
+<section class="mapsec dark"><div class="wrap"><div class="in">
+  <h2>Drag the dot to the future you believe in</h2>
+  <p class="lead">Left to right is sales growth. Bottom to top is EBITDA margin. In the blue, you earn the return you want or more.</p>
+  <p class="empty" id="empty" hidden></p>
+  <div id="live">
+    <div class="grid">
+      <div id="map" tabindex="0" role="application" aria-label="Return map. Use the arrow keys to change growth and margin." aria-describedby="say"></div>
+      <div class="out"><p class="big"><span id="ret"></span><small id="retu">a year</small></p>
+        <dl><dt>Sales growth a year</dt><dd id="o-g"></dd><dt>EBITDA margin</dt><dd id="o-m"></dd><dt>Sales at exit</dt><dd id="o-s"></dd><dt>Profit at exit</dt><dd id="o-n"></dd><dt>Share worth at exit</dt><dd id="o-v"></dd></dl>
+        <p class="say" id="say" aria-live="polite"></p></div>
+    </div>
+    <div class="sliders">
+      <div><label for="price">Price per share</label><output id="o-price" for="price"></output><input type="range" id="price"></div>
+      <div><label for="exitPE">Exit multiple</label><output id="o-exitPE" for="exitPE"></output><input type="range" id="exitPE" min="5" max="60" step="1"></div>
+      <div><label for="target">Return you want</label><output id="o-target" for="target"></output><input type="range" id="target" min="8" max="50" step="1"></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Put in your own company</h2>
+  <p class="lead">Use the same unit for money and shares, such as crore for both or million for both. Everything stays in your browser.</p>
+  <div class="bar"><button class="pill" id="blank">Clear the form</button><button class="pill" id="example">Load the example</button><button class="pill" id="save">Save to a file</button><button class="pill" id="open">Open a file</button><button class="pill" id="link">Copy a link to this</button><span id="ok" role="status"></span><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <form id="form" novalidate autocomplete="off">
+    <fieldset><legend>The company</legend>
+      <div class="field wide"><label for="f-name">Name</label><input class="txt" id="f-name" data-k="name" maxlength="60"></div>
+      <div class="field"><label for="f-symbol">Currency sign</label><input class="txt" id="f-symbol" data-k="symbol" maxlength="4"></div>
+      <div class="field"><label for="f-unit">Unit<small>crore, million, billion</small></label><input class="txt" id="f-unit" data-k="unit" maxlength="12"></div>
+      <div class="years" id="years"></div>
+    </fieldset>
+    <fieldset><legend>The issue</legend>
+      <div class="field"><label for="f-shares">Shares before the issue</label><input id="f-shares" data-k="shares" inputmode="decimal"></div>
+      <div class="field"><label for="f-newShares">New shares</label><input id="f-newShares" data-k="newShares" inputmode="decimal"></div>
+      <div class="field"><label for="f-uses">Money needed for named uses<small>Only used to estimate a price when there is none</small></label><input id="f-uses" data-k="uses" inputmode="decimal"></div>
+      <div class="field"><label for="f-general">General purposes, % of the issue</label><input id="f-general" data-k="general" data-pct inputmode="decimal"></div>
+      <div class="field"><label for="f-costs">Issue costs, % of the issue</label><input id="f-costs" data-k="costs" data-pct inputmode="decimal"></div>
+      <div class="field"><label for="f-below">Interest and depreciation, % of sales</label><input id="f-below" data-k="below" data-pct inputmode="decimal"></div>
+      <div class="field"><label for="f-tax">Tax rate, %</label><input id="f-tax" data-k="tax" data-pct inputmode="decimal"></div>
+      <div class="field"><label for="f-hold">Years held</label><input id="f-hold" data-k="hold" inputmode="numeric"></div>
+    </fieldset>
+  </form>
+  <p class="err" id="err" role="alert" hidden></p>
+</div></section>
+
+<section class="sec" id="checks"><div class="wrap two">
+  <div><h2>What if the margin slips back?</h2><p class="lead">This takes the latest year’s sales and applies each past year’s margin to them.</p></div>
+  <div><table><thead><tr><th>If the margin is</th><th>EBITDA margin</th><th>Profit</th><th>Price, times profit</th></tr></thead><tbody id="slip"></tbody></table></div>
+</div></section>
+
+<section class="sec" id="cashsec"><div class="wrap two">
+  <div><h2>Did the profit turn into cash?</h2><p class="lead" id="cashsay"></p></div>
+  <div><table><thead><tr><th>Year</th><th>Profit after tax</th><th>Cash from operations</th></tr></thead><tbody id="cash"></tbody></table></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><h2>How the maths works</h2><p>Sales grow at one rate until you exit. Profit is sales times margin, less interest, depreciation and tax. The share is worth that profit times the exit multiple, divided by all shares after the issue.</p><p>If there is no price yet, the page divides the money the company needs by the new shares it is selling. That gives a low and a high price, and it starts in the middle.</p></div>
+  <div><h2>What it cannot tell you</h2><p>It is a first look, not a full valuation. It uses one growth rate and one margin, ignores dividends and later share issues, and does not know if the accounts are right.</p><p>The example uses public filing data for Laser Technologies Limited. The price is my estimate, because the filing leaves it blank. It is not investment advice.</p></div>
+</div></footer>
+
+<script src="src/model.js"></script>
+<script src="src/examples.js"></script>
+<script src="src/chart.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
