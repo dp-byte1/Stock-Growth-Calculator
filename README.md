@@ -1,6 +1,6 @@
 # Stock Growth Calculator
 
-Type a company name and see how much its sales must grow for the share price to be worth paying.
+Type a company name and see how much its sales must grow each year to give you the return you want. It counts the share price only, not dividends.
 
 The answer is drawn as a map. Left to right is sales growth. Bottom to top is EBITDA margin. Drag the dot to the future you believe in, and it shows the yearly return you would earn. In the blue, you earn the return you want or more.
 

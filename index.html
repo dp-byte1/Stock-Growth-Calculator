@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stock Growth Calculator</title>
-<meta name="description" content="Type a company name and see how much growth its share price already expects.">
+<meta name="description" content="Type a company name and see how much its sales must grow each year to give you the return you want.">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 </div></section>
 <header class="top dark"><div class="wrap">
   <h1><b id="h1" style="font-weight:500">What do you have to believe?</b><span id="h1b"></span></h1>
-  <div><p>Every share price already expects some growth. This shows how much, so you can decide if you believe it.</p><p id="note">These are estimates, not investment advice.</p></div>
+  <div><p>Pick the return you want. This shows how much sales must grow to earn it from the share price alone, not counting dividends.</p><p id="note">These are estimates, not investment advice.</p></div>
 </div></header>
 
 <main>
@@ -78,7 +78,7 @@
 
 <footer class="foot"><div class="wrap">
   <div><h2>How the maths works</h2><p>Sales grow at one rate until you exit. Profit is sales times margin, less interest, depreciation and tax. The share is worth that profit times the exit multiple, divided by all shares after the issue.</p><p>If there is no price yet, the page divides the money the company needs by the new shares it is selling. That gives a low and a high price, and it starts in the middle.</p></div>
-  <div><h2>What it cannot tell you</h2><p>It is a first look, not a full valuation. It uses one growth rate and one margin, ignores dividends and later share issues, and does not know if the accounts are right.</p><p>The built-in figures come from each company’s own filings. Prices are from one day and get old, so move the price to today’s. For listed companies the exit multiple starts at today’s, but never above 25. It is not investment advice.</p></div>
+  <div><h2>What it cannot tell you</h2><p>It is a first look, not a full valuation. It uses one growth rate and one margin, ignores dividends and later share issues, and does not know if the accounts are right.</p><p>The built-in figures come from each company’s own filings. Prices are from one day and get old, so move the price to today’s. For listed companies the exit multiple starts at today’s, kept between 10 and 25. It is not investment advice.</p></div>
 </div></footer>
 
 <script src="src/model.js"></script>
