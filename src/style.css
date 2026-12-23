@@ -109,3 +109,6 @@ td:last-child { font-weight: 600; }
 .found ul { margin: 10px 0 0; padding: 0; list-style: none; } .found li { padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .found b { font-weight: 600; }
 @media (max-width: 700px) { .look form { flex-wrap: wrap; } .look form > div { flex: 1 1 100%; } .look input:not([type=range]):not([type=file]) { font-size: 30px; } .look .go { flex: 1; } }
 @media (max-width: 700px) { #opts { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding: 2px 18px 10px; } #opts .pill { flex: none; } }
+
+.brand { font: 500 30px/1 var(--head); letter-spacing: -.02em; margin: 0 0 26px; }
+.look { padding-top: 26px; }

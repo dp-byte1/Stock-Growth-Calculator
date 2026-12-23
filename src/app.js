@@ -1,5 +1,5 @@
 (function () {
-  const M = window.Model, C = window.Chart, $ = (id) => document.getElementById(id), KEY = 'ipo-return-map';
+  const M = window.Model, C = window.Chart, $ = (id) => document.getElementById(id), KEY = 'priced-in';
   const phone = matchMedia('(max-width:600px)');
   let c, s, L;
 
